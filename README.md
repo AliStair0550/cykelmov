@@ -168,9 +168,38 @@ Så sitet bygger igen, hver gang butikken retter en cykel:
 | `SANITY_API_TOKEN` | Astro (server) + seed | Skrivetoken – kun til formular/seed |
 | `PUBLIC_WEB3FORMS_KEY` | Astro | Web3Forms access key (samme som gl. site) |
 | `PUBLIC_SITE_URL` | Astro | Fx `https://cykelmov.dk` |
+| `PUBLIC_GA4_ID` | Astro (valgfri) | Overstyrer GA4-ID (standard `G-NYT1TE3QL0`) |
+| `PUBLIC_META_PIXEL_ID` | Astro (valgfri) | Overstyrer Meta Pixel-ID (standard `1778952603179029`) |
 
 `PUBLIC_`-variabler er synlige i browseren. `SANITY_API_TOKEN` er det **ikke** –
 den bruges kun serverside i `/api/reserver`.
+
+---
+
+## 6a. Sporing og cookie-samtykke
+
+Alt ligger i [`src/lib/sporing.ts`](src/lib/sporing.ts) og
+[`src/components/CookieBanner.astro`](src/components/CookieBanner.astro).
+
+- **Intet indlæses uden samtykke.** GA4 kræver "Statistik", Meta Pixel kræver
+  "Marketing". Valget gemmes i `localStorage` (`cykelmov-samtykke`) i 12 måneder.
+  Ændres kategorier eller leverandører væsentligt, så hæv `VERSION` i sporing.ts,
+  så alle bliver spurgt igen.
+- **Hændelser sendes kun via `spor()`**, som sender til GA4 og Meta samme sted:
+
+  | spor() | GA4 | Meta |
+  |---|---|---|
+  | `klik_ring` | `klik_ring` | `Contact` |
+  | `booking_vaerksted` | `booking_vaerksted` | `Schedule` |
+  | `reservation_cykel` | `reservation_cykel` | `Lead` |
+  | `vis_cykel` (cykelside, `data-spor-produkt`) | `view_item` | `ViewContent` |
+
+- Metas automatiske hændelser er slået fra (`autoConfig: false`), og Google
+  Consent Mode sørger for, at `_gcl_au` kun sættes med marketing-samtykke.
+- **Ny leverandør eller cookie?** Opdater [cookiepolitikken](src/pages/cookiepolitik.astro),
+  afsnit 6 i privatlivspolitikken og CSP i `public/_headers`.
+- **Test:** Meta Events Manager → pixel → *Test events*. Uden samtykke må der
+  ikke være kald til facebook.com, connect.facebook.net eller Google.
 
 ---
 
