@@ -755,3 +755,38 @@ section{padding:96px 0}
 /* ---------- Dag + tidspunkt i booking-modalen ---------- */
 .tid-raekke{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
 .tid-raekke select:disabled{opacity:.55}
+
+/* ---------- Cookie-banner ---------- */
+.cookie-banner{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:90;
+  max-width:460px;max-height:calc(100vh - 32px);overflow-y:auto;
+  background:var(--asfalt);color:var(--kridt);
+  border-radius:var(--radius);padding:22px 22px 20px;
+  box-shadow:0 18px 50px rgba(20,20,25,.35);
+  animation:op .3s cubic-bezier(.2,.9,.3,1);
+}
+.cookie-banner[hidden]{display:none}
+@media(min-width:720px){.cookie-banner{left:24px;bottom:24px;right:auto}}
+.cb-titel{font-size:1.25rem;text-transform:uppercase;margin-bottom:10px;color:#fff}
+.cb-titel:focus{outline:none}
+.cb-tekst{font-size:.92rem;line-height:1.55;color:rgba(245,243,237,.82);margin-bottom:16px}
+.cb-tekst a{color:var(--signal);text-decoration:underline;text-underline-offset:2px}
+.cb-valg{border:0;margin:0 0 16px;display:grid;gap:8px}
+.cb-valg[hidden]{display:none}
+.cb-legend{font-family:var(--font-label);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--signal);margin-bottom:8px}
+.cb-kategori{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--asfalt-2);cursor:pointer;font-size:.88rem;line-height:1.45;color:rgba(245,243,237,.75)}
+.cb-kategori b{display:block;color:#fff;font-size:.95rem}
+.cb-kategori input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:var(--signal)}
+.cb-kategori:has(input:disabled){cursor:default}
+.cb-knapper{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+/* Accepter og afvis er lige synlige (krav fra Datatilsynet) */
+.cb-knap{justify-content:center;padding:13px 14px;font-size:.82rem;background:var(--kridt);color:var(--asfalt)}
+.cb-knap:hover{background:#fff;transform:translateY(-2px)}
+.cb-gem{grid-column:1 / -1}
+.cb-gem[hidden],.cb-vaelg[hidden]{display:none}
+.cb-vaelg{grid-column:1 / -1;justify-self:center;min-height:44px;padding:0 12px;color:var(--kridt);font-family:var(--font-label);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px}
+.cb-vaelg:hover{color:var(--signal)}
+.footer-bund button.footer-jura{font:inherit;color:inherit;padding:0;cursor:pointer}
+.footer-bund button.footer-jura:hover{color:#fff;text-decoration:underline}
+.link-knap{font:inherit;color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;padding:0;cursor:pointer}
+.link-knap:hover{color:var(--cobalt-dyb)}

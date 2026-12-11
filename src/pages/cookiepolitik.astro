@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+---
+
+<Layout
+  title="Cookiepolitik"
+  description="Sådan bruger Cykelmov cookies: nødvendige, statistik (Google Analytics) og marketing (Meta Pixel til Facebook og Instagram). Du bestemmer selv."
+>
+  <section class="side-hero">
+    <div class="wrap">
+      <span class="eyebrow">Juridisk</span>
+      <h1 class="display-l h1-jura" style="margin-top:14px">Cookiepolitik</h1>
+      <p class="lead">Sidst opdateret december 2026.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:820px">
+      <div class="rig-tekst">
+        <h3>1. Hvad er cookies?</h3>
+        <p>
+          En cookie er en lille tekstfil, som gemmes i din browser, når du besøger en hjemmeside.
+          Lignende teknologier, fx lokal lagring i browseren og sporingspixels, behandles på samme
+          måde her.
+        </p>
+
+        <h3>2. Du bestemmer</h3>
+        <p>
+          Vi sætter kun cookies til statistik og marketing, hvis du siger ja i vores cookie-banner.
+          Siger du nej, indlæser vi hverken Google Analytics eller Meta Pixel, og der sendes intet
+          til Google eller Meta. Dit valg gælder i 12 måneder, hvorefter vi spørger igen.
+        </p>
+        <p>
+          Du kan til enhver tid ændre eller trække dit samtykke tilbage:
+          <button type="button" class="link-knap" data-cookie-indstillinger>Åbn cookieindstillinger</button>.
+          Linket findes også nederst på alle sider.
+        </p>
+
+        <h3>3. Nødvendige</h3>
+        <p>Bruges, for at siden virker. Kræver ikke samtykke.</p>
+        <ul>
+          <li>
+            <b>cykelmov-samtykke</b> (Cykelmov, lokal lagring): husker dit cookievalg. Gemmes i 12
+            måneder.
+          </li>
+          <li>
+            <b>__cf_bm</b> (Cloudflare, vores hosting): kan blive sat for at beskytte sitet mod
+            automatiseret misbrug. Udløber efter 30 minutter.
+          </li>
+        </ul>
+        <p>
+          Vi bruger også Cloudflare Web Analytics, som tæller sidevisninger uden cookies og uden at
+          genkende dig på tværs af besøg.
+        </p>
+
+        <h3>4. Statistik</h3>
+        <p>
+          Kræver dit samtykke. Google Analytics 4 (Google Ireland Ltd.) viser os, hvilke sider der
+          bliver besøgt, hvordan man finder frem til os, og om bookinger og reservationer bliver
+          gennemført. Det bruger vi til at gøre siden bedre.
+        </p>
+        <ul>
+          <li><b>_ga</b> (Google): skelner mellem besøgende. Udløber efter 2 år.</li>
+          <li><b>_ga_&lt;id&gt;</b> (Google): husker dit besøg. Udløber efter 2 år.</li>
+        </ul>
+
+        <h3>5. Marketing</h3>
+        <p>
+          Kræver dit samtykke. Vi bruger Meta Pixel fra Meta Platforms Ireland Ltd., som ejer
+          Facebook og Instagram. Formålet er at måle, om vores annoncer på Facebook og Instagram
+          virker, og at kunne vise annoncer til personer, der har besøgt vores side.
+        </p>
+        <p>
+          Meta modtager din IP-adresse, oplysninger om din browser og enhed, hvilke sider du ser, og
+          hvilke handlinger du foretager: når du klikker på vores telefonnummer, booker værkstedstid,
+          reserverer en cykel eller ser en cykel (cyklens ID og pris). Er du logget ind på Facebook
+          eller Instagram, kan Meta koble oplysningerne til din profil. Vi sender ikke dit navn,
+          telefonnummer eller din e-mail til Meta.
+        </p>
+        <ul>
+          <li><b>_fbp</b> (Meta): genkender din browser. Udløber efter 3 måneder.</li>
+          <li>
+            <b>_fbc</b> (Meta): sættes kun, hvis du kommer fra en annonce på Facebook eller
+            Instagram. Udløber efter 3 måneder.
+          </li>
+          <li>
+            <b>_gcl_au</b> (Google): måler, om besøg kommer fra vores annoncer hos Google. Udløber
+            efter 3 måneder.
+          </li>
+        </ul>
+        <p>
+          Cykelmov og Meta er fælles dataansvarlige for indsamlingen og overførslen af oplysningerne
+          til Meta. Metas videre behandling er Metas eget ansvar, se
+          <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Metas privatlivspolitik</a>.
+          Oplysningerne kan blive overført til USA. Det sker med grundlag i EU-U.S. Data Privacy
+          Framework, som Meta og Google er certificeret under.
+        </p>
+
+        <h3>6. Kontakt</h3>
+        <p>
+          Har du spørgsmål til vores brug af cookies, så skriv til {site.email}. Læs også vores
+          <a href="/privatlivspolitik/">privatlivspolitik</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

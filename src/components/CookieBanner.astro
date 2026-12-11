@@ -1,0 +1,115 @@
+---
+// Cookie-banner med tre kategorier: nødvendige, statistik og marketing.
+// Vises ved første besøg (og igen efter 12 måneder). Kan genåbnes fra
+// footerens "Cookieindstillinger" (alle elementer med data-cookie-indstillinger).
+---
+
+<section
+  class="cookie-banner"
+  id="cookie-banner"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cb-titel"
+  aria-describedby="cb-tekst"
+  hidden
+>
+  <h2 id="cb-titel" class="cb-titel" tabindex="-1">Må vi bruge cookies?</h2>
+  <p id="cb-tekst" class="cb-tekst">
+    Vi bruger nødvendige cookies, så siden virker. Siger du ja, bruger vi også cookies til statistik
+    og marketing, så vi kan gøre siden bedre og vise relevante annoncer på Facebook og Instagram.
+    <a href="/cookiepolitik/">Læs mere i cookiepolitikken</a>.
+  </p>
+
+  <fieldset class="cb-valg" id="cb-valg" hidden>
+    <legend class="cb-legend">Vælg selv</legend>
+    <label class="cb-kategori">
+      <input type="checkbox" checked disabled />
+      <span><b>Nødvendige</b>Husker dit cookievalg. Kan ikke slås fra.</span>
+    </label>
+    <label class="cb-kategori">
+      <input type="checkbox" id="cb-statistik" />
+      <span><b>Statistik</b>Google Analytics viser os, hvordan siden bliver brugt.</span>
+    </label>
+    <label class="cb-kategori">
+      <input type="checkbox" id="cb-marketing" />
+      <span><b>Marketing</b>Meta Pixel måler vores annoncer på Facebook og Instagram.</span>
+    </label>
+  </fieldset>
+
+  <div class="cb-knapper">
+    <button type="button" class="btn cb-knap" data-cb="alle">Accepter alle</button>
+    <button type="button" class="btn cb-knap" data-cb="noedvendige">Kun nødvendige</button>
+    <button type="button" class="cb-vaelg" data-cb="vaelg" aria-expanded="false" aria-controls="cb-valg">
+      Vælg selv
+    </button>
+    <button type="button" class="btn cb-knap cb-gem" data-cb="gem" hidden>Gem mit valg</button>
+  </div>
+</section>
+
+<script>
+  import { gemSamtykke, hentSamtykke, startSporing } from '../lib/sporing';
+
+  startSporing();
+
+  const banner = document.getElementById('cookie-banner') as HTMLElement | null;
+  const valg = document.getElementById('cb-valg') as HTMLFieldSetElement | null;
+  const stat = document.getElementById('cb-statistik') as HTMLInputElement | null;
+  const mark = document.getElementById('cb-marketing') as HTMLInputElement | null;
+  const vaelgKnap = banner?.querySelector<HTMLButtonElement>('[data-cb="vaelg"]');
+  const gemKnap = banner?.querySelector<HTMLButtonElement>('[data-cb="gem"]');
+
+  function visValg(aaben: boolean) {
+    if (!valg || !vaelgKnap || !gemKnap) return;
+    valg.hidden = !aaben;
+    gemKnap.hidden = !aaben;
+    vaelgKnap.hidden = aaben;
+    vaelgKnap.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+  }
+
+  function vis(medValg: boolean) {
+    if (!banner) return;
+    const nu = hentSamtykke();
+    if (stat) stat.checked = !!nu?.statistik;
+    if (mark) mark.checked = !!nu?.marketing;
+    visValg(medValg);
+    banner.hidden = false;
+    if (medValg) banner.querySelector<HTMLElement>('#cb-titel')?.focus();
+  }
+
+  function skjul() {
+    if (banner) banner.hidden = true;
+  }
+
+  banner?.addEventListener('click', (e) => {
+    const knap = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-cb]');
+    if (!knap) return;
+    switch (knap.dataset.cb) {
+      case 'alle':
+        skjul();
+        gemSamtykke(true, true);
+        break;
+      case 'noedvendige':
+        skjul();
+        gemSamtykke(false, false);
+        break;
+      case 'vaelg':
+        visValg(true);
+        stat?.focus();
+        break;
+      case 'gem':
+        skjul();
+        gemSamtykke(!!stat?.checked, !!mark?.checked);
+        break;
+    }
+  });
+
+  // Genåbn fra footeren (eller andre links med data-cookie-indstillinger).
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest('[data-cookie-indstillinger]');
+    if (!el) return;
+    e.preventDefault();
+    vis(true);
+  });
+
+  if (!hentSamtykke()) vis(false);
+</script>

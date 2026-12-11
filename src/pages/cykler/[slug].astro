@@ -64,7 +64,14 @@ const ogBillede = cykel.billeder[0] ? absUrl(cykel.billeder[0].url) : '/assets/h
 >
   <StructuredData slot="head" data={schema} />
 
-  <section class="produkt-side">
+  <section
+    class="produkt-side"
+    data-spor-produkt
+    data-id={cykel._id}
+    data-navn={cykel.titel}
+    data-pris={cykel.pris}
+    data-kategori={typeLabel[cykel.type] ?? cykel.type}
+  >
     <div class="wrap">
       <nav class="broedkrumme" aria-label="Sti">
         <a href="/">Forsiden</a> ·

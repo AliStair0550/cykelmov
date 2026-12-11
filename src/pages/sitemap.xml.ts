@@ -79,6 +79,7 @@ export const GET: APIRoute = async () => {
   poster.push({ loc: abs('/kontakt/') });
   poster.push({ loc: abs('/handelsbetingelser/') });
   poster.push({ loc: abs('/privatlivspolitik/') });
+  poster.push({ loc: abs('/cookiepolitik/') });
 
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
